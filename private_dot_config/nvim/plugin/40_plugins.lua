@@ -82,7 +82,7 @@ now(function()
 			"stylua",
 			-- Javascript
 			"biome",
-			"tsgo",
+			"tsc",
 			"svelte-language-server",
 			"deno",
 			-- HTML
@@ -103,7 +103,7 @@ later(function()
 	add({ "https://github.com/rafamadriz/friendly-snippets" })
 end)
 
-now(function()
+later(function()
 	add({ "https://github.com/mfussenegger/nvim-dap", "https://github.com/igorlfs/nvim-dap-view" })
 	add({
 		"https://github.com/NANDquark/nvim-dap-odin",
@@ -134,7 +134,7 @@ now(function()
 	end, { desc = "Run last debug session", force = true })
 end)
 
-now(function()
+later(function()
 	add({ "https://github.com/stevearc/overseer.nvim" })
 	require("overseer").setup()
 end)

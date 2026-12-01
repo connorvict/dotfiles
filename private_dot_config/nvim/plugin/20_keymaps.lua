@@ -53,12 +53,13 @@ nmap("gd", "<Cmd>lua vim.lsp.buf.definition()<CR>", "Go to definition")
 -- Add an entry if you create a new group.
 Config.leader_group_clues = {
   { mode = 'n', keys = '<Leader>d', desc = '+Debug' },
-  { mode = 'n', keys = '<Leader>o', desc = '+Overseer' },
   { mode = 'n', keys = '<Leader>b', desc = '+Buffer' },
   { mode = 'n', keys = '<Leader>e', desc = '+Explore/Edit' },
   { mode = 'n', keys = '<Leader>f', desc = '+Find' },
   { mode = 'n', keys = '<Leader>g', desc = '+Git' },
   { mode = 'n', keys = '<Leader>l', desc = '+Language' },
+  { mode = 'n', keys = '<Leader>o', desc = '+Other' },
+  { mode = 'n', keys = '<Leader>r', desc = '+Run (Overseer)' },
   { mode = 'n', keys = '<Leader>s', desc = '+Session' },
   { mode = 'n', keys = '<Leader>t', desc = '+Terminal' },
   { mode = 'n', keys = '<Leader>v', desc = '+Visits' },
@@ -216,17 +217,23 @@ nmap_leader('dx', '<Cmd>DapTerminate<CR>', 'Terminate')
 nmap_leader('du', '<Cmd>DapViewToggle<CR>', 'Toggle debug UI')
 nmap_leader('dw', '<Cmd>DapViewWatch<CR>', 'Watch expression')
 
--- o is for 'Overseer'. Common usage:
--- - `<Leader>or` - run a task from a template
--- - `<Leader>ot` - toggle task list
--- - `<Leader>ow` - watch/run current file with custom command
-nmap_leader('oa', '<Cmd>OverseerTaskAction<CR>', 'Task action')
-nmap_leader('oc', '<Cmd>OverseerClose<CR>', 'Close task list')
-nmap_leader('oo', '<Cmd>OverseerOpen<CR>', 'Open task list')
-nmap_leader('or', '<Cmd>OverseerRun<CR>', 'Run task')
-nmap_leader('os', '<Cmd>OverseerShell<CR>', 'Run shell command')
-nmap_leader('ot', '<Cmd>OverseerToggle<CR>', 'Toggle task list')
-nmap_leader('ow', '<Cmd>WatchRun<CR>', 'Watch/run current file')
+-- o is for 'Other'. Common usage:
+-- - `<Leader>oz` - toggle between "zoomed" and regular view of current buffer
+nmap_leader('or', '<Cmd>lua MiniMisc.resize_window()<CR>', 'Resize to default width')
+nmap_leader('ot', '<Cmd>lua MiniTrailspace.trim()<CR>',    'Trim trailspace')
+nmap_leader('oz', '<Cmd>lua MiniMisc.zoom()<CR>',          'Zoom toggle')
+
+-- r is for 'Run' (tasks via 'overseer.nvim'). Common usage:
+-- - `<Leader>rr` - run a task from a template
+-- - `<Leader>rt` - toggle task list
+-- - `<Leader>rw` - watch/run current file with custom command
+nmap_leader('ra', '<Cmd>OverseerTaskAction<CR>', 'Task action')
+nmap_leader('rc', '<Cmd>OverseerClose<CR>', 'Close task list')
+nmap_leader('ro', '<Cmd>OverseerOpen<CR>', 'Open task list')
+nmap_leader('rr', '<Cmd>OverseerRun<CR>', 'Run task')
+nmap_leader('rs', '<Cmd>OverseerShell<CR>', 'Run shell command')
+nmap_leader('rt', '<Cmd>OverseerToggle<CR>', 'Toggle task list')
+nmap_leader('rw', '<Cmd>WatchRun<CR>', 'Watch/run current file')
 
 -- s is for 'Session'. Common usage:
 -- - `<Leader>sn` - start new session
